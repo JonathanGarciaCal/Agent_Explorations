@@ -1,0 +1,16 @@
+# CODEOWNERS
+# Each line is a file pattern followed by one or more owners.
+# The last matching pattern takes precedence.
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+* @JonathanGarciaCal
+
+# Backend source code
+src/backend/ @JonathanGarciaCal
+
+# Frontend source code
+src/ui/ @JonathanGarciaCal
+
+# Agent configurations and CI/CD
+.github/ @JonathanGarciaCal
