@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install backend dependencies
+        working-directory: src/backend
+        run: npm ci
+        if: ${{ hashFiles('src/backend/package-lock.json') != '' }}
+
+      - name: Install frontend dependencies
+        working-directory: src/ui
+        run: npm ci
+        if: ${{ hashFiles('src/ui/package-lock.json') != '' }}
+
+      - name: Lint backend
+        working-directory: src/backend
+        run: npm run lint --if-present
+        if: ${{ hashFiles('src/backend/package.json') != '' }}
+
+      - name: Lint frontend
+        working-directory: src/ui
+        run: npm run lint --if-present
+        if: ${{ hashFiles('src/ui/package.json') != '' }}
+
+      - name: Test backend
+        working-directory: src/backend
+        run: npm run test --if-present
+        if: ${{ hashFiles('src/backend/package.json') != '' }}
+
+      - name: Test frontend
+        working-directory: src/ui
+        run: npm run test --if-present
+        if: ${{ hashFiles('src/ui/package.json') != '' }}
